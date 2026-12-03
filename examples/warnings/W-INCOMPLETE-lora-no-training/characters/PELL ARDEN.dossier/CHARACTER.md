@@ -1,7 +1,7 @@
 ---
 type: character
 character: PELL ARDEN
-role: background
+role: costar
 artStyle: flat placeholder shapes
 ---
 

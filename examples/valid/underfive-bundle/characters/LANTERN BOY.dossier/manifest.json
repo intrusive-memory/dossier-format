@@ -15,15 +15,15 @@
         {
           "path": "CHARACTER.md",
           "role": "description",
-          "sha256": "c5bea262fddd848aaf366e4b66a6a687fd462c881502f6ee3387de2c80bb31f3"
+          "sha256": "35ddefc2c661d1fe9641167e45a926e3a3a7d792ca32885204def109e8e9c7a6"
         },
         {
           "role": "castMember",
-          "sha256": "d0771676fd99a25d3fbf206672d5db7cd408df9e7da516bd25156ea92b1708bc"
+          "sha256": "8b00a6cfb3d8697251aaaba59e3d20330afb6c32c08d2648d3e896f320c0be30"
         },
         {
           "role": "bundle",
-          "sha256": "6afa828a257d064f4996893c92505b94979ad09fa04ed0685779318acdb59595"
+          "sha256": "8bc984ccf6780548b9979674ce25717c4157f20578306d7b988e7880328dc8df"
         },
         {
           "role": "template",
@@ -32,7 +32,7 @@
         }
       ],
       "kind": "dossier",
-      "path": "INÉS-dossier.html",
+      "path": "LANTERN BOY-dossier.html",
       "provenance": {
         "notes": "Filled from template/ by tools/build_examples.py.",
         "provider": "dossier-format fixtures"
@@ -42,7 +42,7 @@
     {
       "createdAt": "2026-10-31T11:00:00Z",
       "kind": "vox",
-      "path": "voice/INÉS.vox",
+      "path": "voice/LANTERN BOY.vox",
       "provenance": {
         "models": [
           "Qwen3-TTS-12Hz-1.7B-Base-bf16"
@@ -56,9 +56,9 @@
       "createdAt": "2026-10-31T11:00:00Z",
       "derivedFrom": [
         {
-          "path": "voice/INÉS.vox",
+          "path": "voice/LANTERN BOY.vox",
           "role": "vox",
-          "sha256": "79d27ddd897e3853c61967880347f87a656939d4f7f45657b858a13091b9b1d6"
+          "sha256": "5043a45b43d4bf21aa951c53e67905d92fedb989aced638b1cbe7f7de8c00f0a"
         }
       ],
       "kind": "voiceSample",
@@ -70,27 +70,27 @@
         "provider": "diga",
         "source": "sampleLine"
       },
-      "sampleText": "Por aquí.",
+      "sampleText": "Over here.",
       "status": "selected",
       "variant": "neutral"
     }
   ],
-  "character": "INÉS",
+  "character": "LANTERN BOY",
   "files": [
     {
       "path": "CHARACTER.md",
-      "sha256": "c5bea262fddd848aaf366e4b66a6a687fd462c881502f6ee3387de2c80bb31f3",
-      "sizeBytes": 420
+      "sha256": "35ddefc2c661d1fe9641167e45a926e3a3a7d792ca32885204def109e8e9c7a6",
+      "sizeBytes": 432
     },
     {
-      "path": "INÉS-dossier.html",
-      "sha256": "ddd835d89a5d8c53fc029b6a0379973dc24ad31e1e7412d401de4c069cd99b17",
-      "sizeBytes": 243429
+      "path": "LANTERN BOY-dossier.html",
+      "sha256": "a58c42c59e5690385c828b074e94e2bfcb417b5aff7e4ea7b2fb7c32111982c3",
+      "sizeBytes": 243549
     },
     {
-      "path": "voice/INÉS.vox",
-      "sha256": "79d27ddd897e3853c61967880347f87a656939d4f7f45657b858a13091b9b1d6",
-      "sizeBytes": 892
+      "path": "voice/LANTERN BOY.vox",
+      "sha256": "5043a45b43d4bf21aa951c53e67905d92fedb989aced638b1cbe7f7de8c00f0a",
+      "sizeBytes": 894
     },
     {
       "path": "voice/sample-neutral.m4a",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "cb46b2bff0f96fc07555dfb1017b6e56cb9630c9ab94526185567bb00e87e295",
+  "manifestChecksum": "42f79c90dda9b5d8785c40caae42a394a4722ba0e4f9cb1e284758543a0ffe9d",
   "manifestVersion": 2,
   "role": "underfive",
   "updatedAt": "2026-10-31T12:00:00Z"

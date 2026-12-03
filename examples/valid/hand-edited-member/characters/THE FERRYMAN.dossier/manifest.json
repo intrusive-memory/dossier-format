@@ -98,8 +98,8 @@
     },
     {
       "path": "THE FERRYMAN-dossier.html",
-      "sha256": "ece9d698ba01213395401cc4ef7c38db6bb8e154507c995f14272624a572fb7a",
-      "sizeBytes": 336228
+      "sha256": "0c195c8b1372e7e96a28920d1dfd6e0c882ca94eca3a81f05a5f71b6d9e21964",
+      "sizeBytes": 336259
     },
     {
       "path": "images/face-3f84b78e.png",
@@ -121,7 +121,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "416f4209ac8400d21fdfd9c06f51792828141bcc7d78fc5be38c3f84eba36bbb",
+  "manifestChecksum": "a80667a55becd168022bc1ccff3117b8d1f7a3ecfeec32a56fb11ca4565ceab8",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

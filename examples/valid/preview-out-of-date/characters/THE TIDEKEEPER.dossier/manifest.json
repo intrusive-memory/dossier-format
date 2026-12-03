@@ -84,8 +84,8 @@
     },
     {
       "path": "THE TIDEKEEPER-dossier.html",
-      "sha256": "2c0b486f99111a6e8f83a876afa659eaf84aeec10b497d6e232c9771e007a3b3",
-      "sizeBytes": 341007
+      "sha256": "e0ae7971603cac21455724bc8b7c4be9671df2b6cd73d1c2b26cc144c29a0ca2",
+      "sizeBytes": 341038
     },
     {
       "path": "images/face-26d36c99.png",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "3e300d25cca45ea2b9a70c4529702c2377e675af2af6b97489109b82d4e965d9",
+  "manifestChecksum": "af6e40bb55b6773dee69f994cf32b5ea2af6084cce561abce93012635f9f20f1",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"
