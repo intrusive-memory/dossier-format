@@ -84,8 +84,8 @@
     },
     {
       "path": "THE CARTOGRAPHER-dossier.html",
-      "sha256": "ebcc6471007780f5af3194c02712dfde2b32349634c84136659cac116b535099",
-      "sizeBytes": 323406
+      "sha256": "893d14cc63ce49c064e9f6111fedd38f76043eb14a877794f080fe5017646e92",
+      "sizeBytes": 323437
     },
     {
       "path": "images/face-fd539a46.png",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "1d4fd56fea1d41b76af827b4da249cf53ee9e8e5334a0cd9815f9f8027fb245a",
+  "manifestChecksum": "c73d78a045d5b2bcfba6ead0ac1c966b0874b93cf4d4bad899e968f4b1781011",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

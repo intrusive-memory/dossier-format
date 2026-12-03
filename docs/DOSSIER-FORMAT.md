@@ -1,11 +1,11 @@
 ---
 type: specification
 state: released
-formatVersion: 2
-updated: 2026-11-21
+formatVersion: 3
+updated: 2026-12-03
 ---
 
-# The dossier format, version 2
+# The dossier format, version 3
 
 A **dossier** is one dramatic character, as a folder: a `.dossier` bundle
 holding the character's description, images, voice and a self-contained HTML
@@ -16,7 +16,7 @@ synthesized **LOCATIONS page** (§16.6). Every section but §16 is about a chara
 unless it says otherwise.
 
 This document is normative. It implements [REQUIREMENTS.md](../REQUIREMENTS.md)
-(DF-1 to DF-100); the requirement each section satisfies is cited in brackets.
+(DF-1 to DF-102); the requirement each section satisfies is cited in brackets.
 Decisions D1–D10 and the evidence behind every property are in
 [PROPERTY-INVENTORY.md](PROPERTY-INVENTORY.md).
 
@@ -232,7 +232,7 @@ keys sorted, ending in a newline. Schema: [`schemas/manifest-v2.schema.json`](..
 
 | Key | Required | Type | Meaning |
 |-----|----------|------|---------|
-| `manifestVersion` | yes | `2` | The format version. A reader MUST reject an unknown version (`E-VERSION`). |
+| `manifestVersion` | yes | `2` | The manifest's version (§15). A reader MUST reject an unknown version (`E-VERSION`). |
 | `character` | yes | string | The canonical name (§2). In a location bundle, the location's name (§16.1). |
 | `dossierType` | no | string | `character` (the default) or `location` (§16). [DF-79] |
 | `displayName` | no | non-empty string | How people name the character in prose, captions and prompts (below). [DF-88] |
@@ -899,10 +899,22 @@ that `kind`, that `variant` (or no `variant`, when none is asked for) and
   are any names except `neutral`. Each sample records `model` and `sampleText`,
   and `language` when it isn't the default (§5.4).
 
-### 8.3 Tiers [DF-35 to DF-37, DF-78]
+### 8.3 Tiers [DF-35 to DF-37, DF-78, DF-101, DF-102]
 
 Tiers: `lead`, `supporting`, `guest`, `narrator`, `costar`, `underfive`,
-`background`. **Major** tiers: `lead`, `supporting`, `guest`, `narrator`.
+`background`. They fall into three classes, after SAG-AFTRA's:
+
+| Class | Tiers | Who |
+|-------|-------|-----|
+| **Principal** | `lead`, `supporting`, `guest`, `narrator`, `costar` | A speaking role beyond the under-five limit. |
+| **Under-five** | `underfive` | A speaking role with five lines or fewer, and under 50 words in all. |
+| **Background** | `background` | No lines. |
+
+**Only a principal gets a dossier.** A writer MUST NOT create a bundle for an under-five
+or background member. Co-star and guest star are billing labels on principal roles, not
+classes of their own. `data/tiers.json` lists the principal tiers under `principal`, so a
+reader doesn't restate the list. Before 3.0.0 the list was `major` and left out `costar`
+(§15).
 
 What each tier needs is [`data/tiers.json`](../data/tiers.json). Each row is
 either an **asset** row (a selected asset of a kind, optionally a count of
@@ -914,6 +926,15 @@ restate it.
 A character's tier is its `CAST.md` member's `role`. The manifest's `role` is only
 a copy and doesn't supply one: a member with no `role` is `W-ROLE`, and its
 completeness isn't defined.
+
+**Where a row is checked.** For a principal, every row is checked against the member and
+the bundle its `manifest:` points at, as the definitions below say. For an under-five or
+background member, every row but the voice rows (`voicePrompt`, `vox.1.7b`, `vox.0.6b`,
+`sample.neutral.1.7b`, `sample.neutral.0.6b`) is `none`, and the voice rows are checked
+against `CAST.md` and the **minor-cast folder** (below), never against a bundle. A bundle
+such a member already has is read and validated as any bundle is, but its assets don't
+count toward completeness, and its page shows no completeness (`page.completeness` in
+`data/fields.json`).
 
 | Check ID | Satisfied when |
 |----------|----------------|
@@ -959,6 +980,50 @@ voice hosted, so the `vox` rows stay satisfied, but both neutral rows fail: `W-I
 lists `sample.neutral.0.6b` and `sample.neutral.1.7b`. Change the member's ID instead and
 no input is current, so the voice isn't hosted, the `vox` and neutral-sample rows fail,
 and the samples are `W-STALE` too.
+
+**The minor-cast folder** [DF-102] holds the voices of the under-five and background
+members: the directory `characters/minor-cast/` beside `CAST.md`. It isn't a bundle and has
+no manifest; its files are found by name. For a member whose canonical name (§2) is
+`<NAME>`:
+
+| Path, relative to the directory holding `CAST.md` | What |
+|------|------|
+| `characters/minor-cast/voice/<NAME>.vox` | The member's `.vox` (vox-format). |
+| `characters/minor-cast/voice/sample-<NAME>-neutral.m4a` | A neutral sample, model not named. |
+| `characters/minor-cast/voice/sample-<NAME>-neutral-<model>.m4a` | A neutral sample made with `<model>`. |
+
+`<model>` is a non-empty name with no `/`, conventionally the size (`1.7b`) or the model's
+full name. A sample's name is read by taking off the prefix `sample-<NAME>-neutral` and the
+suffix `.m4a`: nothing left is the first form, and `-` followed by a non-empty rest is the
+second, whose `<model>` is that rest. Since `<NAME>` is known, a name with a hyphen in it is
+read correctly. Names compare as NFC strings, case-sensitively, as a bundle's paths do
+(§5.2). Any other file in the folder means nothing to the format. The folder is not a
+`.dossier` directory, so it is never an orphan (§3). The minor-cast page, which will show
+these members, is not yet defined.
+
+For an under-five or background member, the voice rows are satisfied as follows. The voice
+is **hosted** when the member's normal form (§7) has a `voices` key other than `voxalta`
+whose array isn't empty.
+
+| Check ID | Satisfied when |
+|----------|----------------|
+| `voicePrompt` | The `CAST.md` member has a non-empty `voicePrompt` (as for a principal). |
+| `vox.1.7b`, `vox.0.6b` | `<NAME>.vox` exists and holds that size: the `model` of an entry of its `embeddings` (vox-format's manifest) contains the size, compared case-insensitively. Or the voice is hosted. |
+| `sample.neutral.1.7b`, `sample.neutral.0.6b` | A `sample-<NAME>-neutral-<model>.m4a` exists whose `<model>` contains the size, compared case-insensitively. Or the voice is hosted and any neutral sample of the member exists, in either form. |
+
+An unhosted voice's sample without `<model>` satisfies neither neutral row, since nothing
+says which size made it.
+
+Worked example (`examples/valid/minor-cast`). `NIGHT PORTER` is `underfive`, with a
+`voicePrompt`, `voices: {voxalta: [characters/minor-cast/voice/NIGHT PORTER.vox]}`, and in
+the folder `NIGHT PORTER.vox` (embeddings for `Qwen3-TTS-12Hz-1.7B-Base-bf16` and
+`Qwen3-TTS-12Hz-0.6B-Base-bf16`), `sample-NIGHT PORTER-neutral-1.7b.m4a` and
+`sample-NIGHT PORTER-neutral-Qwen3-TTS-12Hz-0.6B-Base-bf16.m4a`. Every voice row is met, so
+he is complete. `RADIO VOICE` is `underfive` with `voices: {VocalSmith: …}` and only
+`sample-RADIO VOICE-neutral.m4a`: the voice is hosted, so both `vox` rows are met, and the
+one sample meets both neutral rows. `DOCK HAND` is `underfive` with a `voicePrompt` and
+nothing in the folder: `vox.1.7b` and `sample.neutral.1.7b` fail, and he isn't complete.
+`PASSERBY` is `background`: nothing is required, so he is complete with nothing at all.
 
 ### 8.4 LoRA and training [D7]
 
@@ -1041,9 +1106,9 @@ YAML comments;** comments may be lost by any writer.
 11. Open Questions
 
 A heading matches a section by its name, optionally followed by a space and
-a parenthetical (`## Arc (Season 1)`). **Full** (major tiers) has 1–9;
-**short** (`costar`, `underfive`) has Logline, Appearance, and Voice &
-Speech. Canon & Guardrails and Open Questions are optional in both.
+a parenthetical (`## Arc (Season 1)`). **Full** (`lead`, `supporting`, `guest`,
+`narrator`) has 1–9; **short** (`costar`) has Logline, Appearance, and Voice &
+Speech. An under-five or background member has no bundle, so no `CHARACTER.md` (§8.3). Canon & Guardrails and Open Questions are optional in both.
 
 **Open Questions** uses `###` groups. The standard groups are
 `Needed before Portrait / Views`, `Needed for Voice`, `Optional` and
@@ -1326,7 +1391,7 @@ storyboard panel recording its references) records their `sha256`, and finds the
 by `sha256` through the manifest. A recorded hash names those bytes, so after refresh
 accepts a change to the file, that hash no longer finds it.
 
-## 14. Validation [DF-54 to DF-57, DF-80, DF-88, DF-96, DF-100]
+## 14. Validation [DF-54 to DF-57, DF-80, DF-88, DF-96, DF-100, DF-101]
 
 A validator never changes anything. Each finding has a stable code. A fault
 that a specific code below names may also break the schema; the specific code
@@ -1365,11 +1430,13 @@ MUST be reported and `E-SCHEMA` MAY be reported with it.
 | `W-FOOTNOTE` | warning | An undefined or unused footnote |
 | `W-PAGE-SIZE` | warning | The page is over 10,000,000 bytes |
 | `W-PAGE-EXTERNAL` | warning | The page references something outside itself (§11) |
-| `W-INCOMPLETE` | warning | A required tier row is missing (listed by row ID) |
+| `W-INCOMPLETE` | warning | A principal's bundle lacks a required tier row (listed by row ID) (§8.3) |
 | `W-V1` | warning | A version 1 manifest (readable; migrate it) |
 
 **Report:** the findings, and completeness against the tier: every row with
-its state.
+its state. For each under-five and background member, the report also gives that member's
+completeness, checked against `CAST.md` and the minor-cast folder (§8.3). It is not a
+finding: an incomplete under-five member is never `W-INCOMPLETE`, and changes no verdict.
 
 **Check findings.** A *check* is a read-only report on a bundle's `CHARACTER.md` that
 a tool MAY offer beside validation. These codes are for a check only, and are outside
@@ -1383,14 +1450,42 @@ bundle with either can be valid.
 
 ## 15. Versions
 
-The format version is `manifestVersion`. A change that makes a valid bundle
-invalid is a new version. The dossier template and the LOCATIONS page template
+The format version is the major number of a release: 3 since 3.0.0. A release is major
+when a reader written for the previous one would read something wrongly. Two numbers
+inside the format say what changed:
+
+- **`manifestVersion`** is the manifest's version. A change that makes a valid bundle
+  invalid raises it. It is 2 since 2.0.0; 3.0.0 doesn't change it, since no 2.x bundle
+  becomes invalid.
+- **`formatVersion`** in each file of `data/` and in `examples/conformance.json` is the
+  version of that file's shape. A change that would make a reader of the file misread it,
+  such as a renamed key, raises it to the format version of the release. In 3.0.0 that is
+  `data/tiers.json` (3) and `examples/conformance.json` (3); the other files keep 2, and so
+  does the page's embedded record (§11).
+
+The dossier template and the LOCATIONS page template
 (§16.6) are each versioned separately. Changes are
 listed in `CHANGELOG.md`. A minor release (2.1.0) adds only what is optional, so a
 2.0.0 reader still opens every 2.1.0 character bundle that uses nothing new; it reports a
 location bundle's plates as `E-SCHEMA`, which is why §16 marks location bundles with
 `dossierType`. Likewise 2.2.0 adds `accepted` (§7), which an older reader ignores, so it
 reports an accepted asset as `W-STALE`.
+
+**Migrating from 2.x to 3.0.** No bundle or `CAST.md` changes. A reader of
+`data/tiers.json` changes in three ways:
+
+1. The key `major` is now `principal`, and it lists `costar` too. Code that asked "is
+   this tier major?" asks "is it principal?", and now answers yes for `costar`.
+2. For `underfive` and `background`, every row but the voice rows is `none`. In 2.x an
+   under-five needed a short `CHARACTER.md`, a dossier page and the bundle's voice, and was
+   recommended a portrait and a face; a background character needed `training.withLora` and
+   was recommended a `crowdRef`.
+3. The voice rows of an under-five or background member are checked against `CAST.md` and
+   the minor-cast folder (§8.3), not a bundle, and an incomplete one is never
+   `W-INCOMPLETE`. A 2.x under-five bundle is still valid; its voice moves to
+   `characters/minor-cast/voice/` to count. Neither class gets a page's completeness.
+
+`costar`'s own cells are unchanged: it already had a dossier in 2.x.
 
 ## 16. Location bundles [DF-79 to DF-84, DF-96 to DF-99]
 

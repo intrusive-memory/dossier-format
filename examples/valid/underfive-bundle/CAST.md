@@ -2,14 +2,13 @@
 type: cast
 schemaVersion: 1
 cast:
-- character: INÉS
+- character: LANTERN BOY
   role: underfive
-  language: es-MX
   voicePrompt: A clear, unhurried alto with a dry edge.
   voices:
     voxalta:
-    - characters/INÉS.dossier/voice/INÉS.vox
-  manifest: characters/INÉS.dossier/manifest.json
+    - characters/LANTERN BOY.dossier/voice/LANTERN BOY.vox
+  manifest: characters/LANTERN BOY.dossier/manifest.json
 ---
 # Cast
 

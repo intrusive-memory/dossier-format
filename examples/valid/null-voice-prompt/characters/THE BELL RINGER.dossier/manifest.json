@@ -98,8 +98,8 @@
     },
     {
       "path": "THE BELL RINGER-dossier.html",
-      "sha256": "00b41b39e86ac5a437bcf7cf468c81d591cf2f6858e3e3f616f6ed4f71554fd3",
-      "sizeBytes": 347785
+      "sha256": "2c01d501b5ffcf02963fbb43bb49753a0b4b2f00bafeed3f059ce37a7ca2e11d",
+      "sizeBytes": 347816
     },
     {
       "path": "images/face-0fedbd6c.png",
@@ -121,7 +121,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "36c885f841d7aaf810dc33a15b1c1a12f36953471af1e44ad879ddba64914464",
+  "manifestChecksum": "39b8e6efa6bafd689d1ba1a73fd67e3b695ab1f57235c72098d5d04565a463ec",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

@@ -84,8 +84,8 @@
     },
     {
       "path": "THE GLASSBLOWER-dossier.html",
-      "sha256": "c06093b5862724f46d47b767c64912482eee5438673fa697269dbc3394166662",
-      "sizeBytes": 330541
+      "sha256": "829dea7484459d6f07d52b0030a4408730d1698a5e4286fb1db079c4b8a503db",
+      "sizeBytes": 330572
     },
     {
       "path": "images/face-382f753b.png",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "f36c97c88af58206053e9b6c798345650b68dcb3ec2ffa23efbf466e788a35e3",
+  "manifestChecksum": "6d9efdd05284f70074782c4a75880764dcf19e8184146eda692b56e263dd1fc4",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

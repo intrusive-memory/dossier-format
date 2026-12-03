@@ -1,7 +1,7 @@
 ---
 type: requirements
 state: draft
-updated: 2026-11-21
+updated: 2026-12-03
 sequence: 1 — first on the critical path of the Personaje effort
 ---
 
@@ -159,11 +159,13 @@ characters/<CHARACTER>.dossier/
 | DF-32 | **The view set** is `portrait` (which is the three-quarter view) plus `view` `front`, `profile` and `back`. The profile always faces screen-left. |
 | DF-33 | **Expressions** are separate images, one per emotion. The version 2 set is `happy`, `sad`, `frightened`, `mad`. The face crop stands for neutral and is not generated. The set is the same for every character. |
 | DF-34 | **Retired kinds:** `turnaround`, `faceSheet`, `expressions`, `wardrobe`, `palette`. A reader of version 1 recognizes them; a writer never produces them. Wardrobe and palette are a project's scene style, not a character's assets, and don't count toward completeness. |
-| DF-35 | **Role tiers:** `lead`, `supporting`, `guest`, `narrator`, `costar`, `underfive`, `background`. Major is `lead`, `supporting`, `guest`, `narrator`. |
+| DF-35 | **Role tiers:** `lead`, `supporting`, `guest`, `narrator`, `costar`, `underfive`, `background`. Principal is `lead`, `supporting`, `guest`, `narrator`, `costar` (DF-101). *Revised for 3.0.0 (UD32): this was "Major is `lead`, `supporting`, `guest`, `narrator`".* |
 | DF-36 | **The requirements table is data,** shipped as a file in this repository, with each kind marked required, recommended or not needed per tier. **Complete** means every required asset for the tier exists as `selected`. Implementations read the table; they don't restate it. |
 | DF-37 | The version 2 table is version 1's (SwiftSemblanzas §5.4) with these changes: where it required a turnaround it requires the view set; `expression` is required for `lead` (the four), recommended for `supporting` and `guest`, and not needed otherwise; `wardrobe` and `palette` rows are removed. The `face` row is open (Q3). |
 | DF-38 | **Voice samples:** a neutral read on each model size (one neutral read for a hosted voice, DF-78), plus three or more range samples drawn from the character's own lines. The lines are listed in `voice/samples.yaml`. There is no fixed list of registers. |
 | DF-78 | **A hosted voice meets the voice rows.** A character's voice is hosted when a selected `voiceSample` has a `voice` input that is current (DF-76). Then `vox.1.7b` and `vox.0.6b` are satisfied, and one selected `neutral` sample with a current `voice` input, whatever its `model`, satisfies both `sample.neutral.1.7b` and `sample.neutral.0.6b`. `sample.range` and `voicePrompt` are unchanged. The table keeps its rows and IDs; the specification states the rule in the check definitions, with a worked example. |
+| DF-101 | **Principal, under-five, background** (SAG-AFTRA's classes). A principal is a speaking role beyond the under-five limit: `lead`, `supporting`, `guest`, `narrator`, `costar`. An under-five (`underfive`) has five lines or fewer and under 50 words; a background role (`background`) has no lines. Only a principal gets a dossier. Co-star and guest star are billing labels on principal roles. The table lists the principal tiers under `principal`, which replaces 2.x's `major`, and that renamed key raises the table's `formatVersion` to 3, a major release. For `underfive` and `background`, every row is `none` except the voice rows (`voicePrompt`, `vox.*`, `sample.neutral.*`), which are checked against `CAST.md` and the minor-cast folder (DF-102), not a bundle. An incomplete under-five or background member is reported with the completeness, never as `W-INCOMPLETE`. |
+| DF-102 | **The minor-cast folder** is `characters/minor-cast/` beside `CAST.md`. It holds an under-five or background member's voice by name: `voice/<NAME>.vox` and `voice/sample-<NAME>-neutral[-<model>].m4a`, with `<NAME>` the canonical name. It has no manifest. A size is held when a `model` in the `.vox`'s embeddings contains it; a neutral sample meets a size's row when its `<model>` contains the size, or, for a hosted voice, whatever its name. The minor-cast page is a later milestone. |
 | DF-85 | **View variant families.** Besides `front`, `profile` and `back`, a `view` variant may be `storyboard` or `storyboard-<slug>` (a storyboard's reference image of the character) or `look-<slug>` (the character in another look, framed like the portrait). A slug is lowercase ASCII letters and digits in runs joined by single hyphens. Anything else, `look` alone included, is `W-VARIANT`. The vocabulary is closed: a one-off is a look. |
 | DF-86 | **An imported image isn't checked for shape.** A `face`, `view`, `expression` or `plate` with `provenance.copiedFrom` is never `W-SHAPE`, as DF-77 makes it never stale. A `portrait` with `copiedFrom` keeps its shape check, as it keeps its `artStyle` check. |
 | DF-87 | **An imported image keeps its format.** A file brought in with `copiedFrom` keeps its bytes, so it may be PNG (`.png`) or JPEG (`.jpg`); every other v2 image is PNG. Its name is `<kind>[-<variant>]-<sha8>.<ext>`. |
@@ -187,7 +189,7 @@ characters/<CHARACTER>.dossier/
 
 | ID | Requirement |
 |----|-------------|
-| DF-39 | `CHARACTER.md` has front matter (`type: character`, `character`, `role`, `age`, `pronouns`, `occupation`, …) and a body with these sections, in order: Logline, Appearance, Personality, Backstory, Arc, Relationships, Voice & Speech, Pronunciation, Wardrobe. **Full** (major tiers) has all of them. **Short** (`costar`, `underfive`) has Logline, Appearance, and Voice & Speech. |
+| DF-39 | `CHARACTER.md` has front matter (`type: character`, `character`, `role`, `age`, `pronouns`, `occupation`, …) and a body with these sections, in order: Logline, Appearance, Personality, Backstory, Arc, Relationships, Voice & Speech, Pronunciation, Wardrobe. **Full** (`lead`, `supporting`, `guest`, `narrator`) has all of them. **Short** (`costar`) has Logline, Appearance, and Voice & Speech. *Revised for 3.0.0: full was "major tiers" and short included `underfive`, which no longer has a dossier (DF-101).* |
 | DF-40 | Unknown front-matter keys are preserved on write. In Relationships, other characters are referred to by their exact canonical name. |
 | DF-41 | **The face crop:** a square centered on the largest detected face in the selected portrait, with a side 1.8 times the larger dimension of the face box, clamped to the image, never upscaled, saved as PNG. A hand-set box replaces the detected one and is recorded in provenance. How a face is detected is the implementation's. |
 
@@ -291,9 +293,10 @@ like. The migration tool is an implementation's.
 | `examples/` | Conformance fixtures: valid bundles, and one invalid bundle per error and warning code. |
 | `CHANGELOG.md` | Format versions and template versions. |
 
-**Versioning.** The format version is `manifestVersion`. The template has its
-own version. A change that makes an existing valid bundle invalid is a new
-format version.
+**Versioning.** The format version is the major number of a release. A change that makes
+an existing valid bundle invalid raises `manifestVersion`; a change that makes a reader of a
+data file misread it raises that file's `formatVersion`; either is a major release. The
+template has its own version.
 
 ## 14. Acceptance
 

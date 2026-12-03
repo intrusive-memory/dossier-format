@@ -10,6 +10,36 @@
       "status": "selected"
     },
     {
+      "createdAt": "2026-10-31T12:00:00Z",
+      "derivedFrom": [
+        {
+          "path": "CHARACTER.md",
+          "role": "description",
+          "sha256": "191ab4d4a187763c095b2897511d0be803b6864de9819aed11150436f5f8c63e"
+        },
+        {
+          "role": "castMember",
+          "sha256": "fff367e336e11c5ee2d7da85f3ac9170354a6a73d0f75b7583c9047400bddead"
+        },
+        {
+          "role": "bundle",
+          "sha256": "ac847960aceb49e84d081855e6124f3bba2a04f1b0f9de17a5dfd1892586f0a4"
+        },
+        {
+          "role": "template",
+          "sha256": "8819dcefe82728a9a407707195af5277527a65e842db63a831587d062ffad76c",
+          "version": "0.1.1"
+        }
+      ],
+      "kind": "dossier",
+      "path": "PELL ARDEN-dossier.html",
+      "provenance": {
+        "notes": "Filled from template/ by tools/build_examples.py.",
+        "provider": "dossier-format fixtures"
+      },
+      "status": "selected"
+    },
+    {
       "createdAt": "2026-10-31T11:00:00Z",
       "derivedFrom": [
         {
@@ -40,7 +70,13 @@
       "provenance": {
         "artStyle": "flat placeholder shapes",
         "engine": "fixture",
-        "provider": "vinetas"
+        "height": 320,
+        "prompt": "A tall woman in a grey coat.",
+        "provider": "vinetas",
+        "round": "v1",
+        "seed": 7,
+        "steps": 4,
+        "width": 180
       },
       "status": "selected"
     },
@@ -64,14 +100,77 @@
         "provider": "manual"
       },
       "status": "selected"
+    },
+    {
+      "createdAt": "2026-10-31T11:00:00Z",
+      "kind": "vox",
+      "path": "voice/PELL ARDEN.vox",
+      "provenance": {
+        "models": [
+          "Qwen3-TTS-12Hz-1.7B-Base-bf16",
+          "Qwen3-TTS-12Hz-0.6B-Base-bf16"
+        ],
+        "provider": "echada",
+        "voicePrompt": "A clear, unhurried alto with a dry edge."
+      },
+      "status": "selected"
+    },
+    {
+      "createdAt": "2026-10-31T11:00:00Z",
+      "derivedFrom": [
+        {
+          "path": "voice/PELL ARDEN.vox",
+          "role": "vox",
+          "sha256": "20cfac735db2c13cebc287248588e43a314473a3196fe5fd8b7fdea565646adb"
+        }
+      ],
+      "kind": "voiceSample",
+      "language": "en-US",
+      "model": "0.6b",
+      "path": "voice/sample-neutral-0.6b.m4a",
+      "provenance": {
+        "instructApplied": "unverified",
+        "provider": "diga",
+        "source": "sampleLine"
+      },
+      "sampleText": "The light goes on at dusk.",
+      "status": "selected",
+      "variant": "neutral"
+    },
+    {
+      "createdAt": "2026-10-31T11:00:00Z",
+      "derivedFrom": [
+        {
+          "path": "voice/PELL ARDEN.vox",
+          "role": "vox",
+          "sha256": "20cfac735db2c13cebc287248588e43a314473a3196fe5fd8b7fdea565646adb"
+        }
+      ],
+      "kind": "voiceSample",
+      "language": "en-US",
+      "model": "1.7b",
+      "path": "voice/sample-neutral.m4a",
+      "provenance": {
+        "instructApplied": "unverified",
+        "provider": "diga",
+        "source": "sampleLine"
+      },
+      "sampleText": "The light goes on at dusk.",
+      "status": "selected",
+      "variant": "neutral"
     }
   ],
   "character": "PELL ARDEN",
   "files": [
     {
       "path": "CHARACTER.md",
-      "sha256": "68977816de73c9862cfa1dbf9db62346221ec1c10eff5269d22073f34e480d5c",
-      "sizeBytes": 431
+      "sha256": "191ab4d4a187763c095b2897511d0be803b6864de9819aed11150436f5f8c63e",
+      "sizeBytes": 427
+    },
+    {
+      "path": "PELL ARDEN-dossier.html",
+      "sha256": "0b8e2c3eb465977fb9463cdd92100a0852c074a72a605587365048a42b427dbf",
+      "sizeBytes": 357038
     },
     {
       "path": "images/face-199a72c5.png",
@@ -87,14 +186,29 @@
       "path": "lora/PELL ARDEN-v1.safetensors",
       "sha256": "411a485216e432ece6b9af94fa32154cf79a2a56d4f81266baa50063f45092bd",
       "sizeBytes": 10
+    },
+    {
+      "path": "voice/PELL ARDEN.vox",
+      "sha256": "20cfac735db2c13cebc287248588e43a314473a3196fe5fd8b7fdea565646adb",
+      "sizeBytes": 1275
+    },
+    {
+      "path": "voice/sample-neutral-0.6b.m4a",
+      "sha256": "4174c9e12dcb15013aa749afedabe4668548c0f6da3250e5c7f8f649ec8f7b36",
+      "sizeBytes": 4124
+    },
+    {
+      "path": "voice/sample-neutral.m4a",
+      "sha256": "4174c9e12dcb15013aa749afedabe4668548c0f6da3250e5c7f8f649ec8f7b36",
+      "sizeBytes": 4124
     }
   ],
   "generator": {
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "457a0c825bbe09e3e43769f449da17063bb384874ce9a824978f8cd6848d8245",
+  "manifestChecksum": "9d4245d57da86dc7cbfea0696239553fa0c5d92b9fef5730348d2a3a00e799f2",
   "manifestVersion": 2,
-  "role": "background",
+  "role": "costar",
   "updatedAt": "2026-10-31T12:00:00Z"
 }

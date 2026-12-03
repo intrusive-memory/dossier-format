@@ -84,8 +84,8 @@
     },
     {
       "path": "THE SCRIBE-dossier.html",
-      "sha256": "8301cc289006c7965bb0d331542dda0e88d80d1eb19a9f169502b8eec92acb1d",
-      "sizeBytes": 327058
+      "sha256": "8f42b48a670d97e8924bf57d457bf07dc95348666cf694d63d0059d7c4b149b5",
+      "sizeBytes": 327089
     },
     {
       "path": "images/face-b78d1b6b.png",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "fb0cb1159d0ad0bde168f296fb1722c66d0330c51c818ab69113bdb21f56bab5",
+  "manifestChecksum": "5d19af86714348a78246eae206c711b49dbe3c4a43d84cf23943dba9f1d3e56b",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

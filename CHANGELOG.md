@@ -1,9 +1,68 @@
 ---
 type: changelog
-updated: 2026-11-23
+updated: 2026-12-03
 ---
 
 # Changelog
+
+## Format 3.0.0 (2026-12-03)
+
+Templates unchanged: `template/` 0.1.1, `template-locations/` 0.1.0. A major release
+(UD32, UD37): `data/tiers.json` renames a key, so a 2.x reader of it would misread the table.
+`manifestVersion` stays 2: no 2.x bundle becomes invalid, and no manifest changes.
+
+### Breaking
+
+- **§8.3, DF-35, DF-101, `data/tiers.json`: principal replaces major.** Roles follow
+  SAG-AFTRA's classes. **Principal** is a speaking role beyond the under-five limit: `lead`,
+  `supporting`, `guest`, `narrator` and now `costar`. **Under-five** (`underfive`) has five
+  lines or fewer and under 50 words in all; **background** has no lines. Only a principal
+  gets a dossier, and a writer MUST NOT create a bundle for the others. Co-star and guest
+  star stay billing labels on principal roles. In `data/tiers.json` the key `major` is now
+  `principal`, it gains `costar`, and the file's `formatVersion` is 3. "Major" meant two
+  things before (the four full-description tiers, and the tiers that get a dossier);
+  "principal" replaces both, and §9.2 names the full-description tiers instead.
+- **§8.3, DF-101, `data/tiers.json`: under-five and background keep only voice rows.**
+  For `underfive` and `background`, every row is `none` except `voicePrompt`, `vox.1.7b`,
+  `vox.0.6b`, `sample.neutral.1.7b` and `sample.neutral.0.6b`. Those keep their 2.x levels
+  (under-five: `voicePrompt`, `vox.1.7b` and `sample.neutral.1.7b` required, the 0.6B rows
+  recommended; background: none). They are checked against `CAST.md` and the minor-cast
+  folder, never against a bundle. Rows that changed to `none`: under-five
+  `description.short`, `training.withLora` and `dossier` (were required), and `portrait` and
+  `face` (were recommended); background `training.withLora` (was required) and `crowdRef`
+  (was recommended).
+- **§14: `W-INCOMPLETE` is about a principal's bundle.** An under-five or background
+  member's completeness is given in the report, beside the findings, and is never
+  `W-INCOMPLETE`. A 2.x bundle for such a member is still valid and read as before, but its
+  assets don't count toward completeness, and its page shows no completeness
+  (`data/fields.json` `page.completeness`, template rule 4). That field's empty text is now
+  "Completeness needs a principal role" (was "Completeness needs a role").
+- **`examples/conformance.json`** has `formatVersion` 3 and a new key, `minorCast`.
+  `valid/non-ascii-underfive` is now `valid/non-ascii-costar`: INÉS is a costar with a
+  complete bundle, since an under-five no longer has one. `warnings/W-INCOMPLETE-lora-no-training`
+  is a costar, since a background bundle can't be `W-INCOMPLETE` any more. Every page of a
+  background bundle changed (its completeness is now the empty text), and with it that bundle's
+  manifest and, in `valid/preview-current` and `valid/preview-out-of-date`, the preview key.
+
+### Added
+
+- **§8.3, DF-102: the minor-cast folder.** `characters/minor-cast/` beside `CAST.md` holds the
+  voices of under-five and background members, found by name, with no manifest:
+  `voice/<NAME>.vox` and `voice/sample-<NAME>-neutral[-<model>].m4a`. A `vox` row is met when
+  a `model` in the `.vox`'s embeddings contains the size; a neutral-sample row when a
+  sample's `<model>` contains it. A hosted voice (a non-`voxalta` key in the member's
+  `voices`) meets both `vox` rows, and any neutral sample of the member then meets both
+  neutral rows. The minor-cast page itself is a later milestone. Fixtures:
+  `valid/minor-cast` (§8.3's worked example), `valid/underfive-bundle`.
+- **§15: versions.** The format version is the release's major number. `manifestVersion`
+  is the manifest's version, and each data file's `formatVersion` the version of its own
+  shape. §15 has the migration from 2.x.
+
+### Migrating from 2.x
+
+Read `principal` where you read `major`, and count `costar` in it. Check under-five and
+background voices in `characters/minor-cast/voice/`, not in a bundle; move an under-five's
+`.vox` and neutral samples there for them to count. Bundles and `CAST.md` need no change.
 
 ## Format 2.2.0 (2026-11-23)
 

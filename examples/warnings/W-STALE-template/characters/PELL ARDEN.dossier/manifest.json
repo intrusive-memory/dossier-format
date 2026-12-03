@@ -84,8 +84,8 @@
     },
     {
       "path": "PELL ARDEN-dossier.html",
-      "sha256": "c274e458e9cc3c90b986a144f505d05c1f1627a73a3528ea4b896ddfb4c2cacd",
-      "sizeBytes": 342923
+      "sha256": "9b0eb5adf6bcba62610560be10635bfaca06cceb17705283e245d77cb3ad67ee",
+      "sizeBytes": 342954
     },
     {
       "path": "images/face-199a72c5.png",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "2670464f63ff861da2b42fabd7e521f99995eb2a86dd327edbb07ef40c6b05be",
+  "manifestChecksum": "94cdb30d3c12cfdea412447775a86a421fa26a89088c2769b692a701123dbaf3",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"
