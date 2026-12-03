@@ -5,7 +5,7 @@ updated: 2026-12-03
 
 # Changelog
 
-## Format 3.0.0 (unreleased)
+## Format 3.0.0 (2026-12-03)
 
 Templates unchanged: `template/` 0.1.1, `template-locations/` 0.1.0. A major release
 (UD32, UD37): `data/tiers.json` renames a key, so a 2.x reader of it would misread the table.

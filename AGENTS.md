@@ -59,7 +59,7 @@ The standard, and only the standard:
 
 ## Status
 
-Version 2.2.0, released 2026-11-23. Written: the specification (`docs/DOSSIER-FORMAT.md`), the schemas, the
+Version 3.0.0, released 2026-12-03. Written: the specification (`docs/DOSSIER-FORMAT.md`), the schemas, the
 data files (`data/`), the conformance fixtures (`examples/`) and the page template
 (`template/`, version 0.1.1), whose rules §11 makes normative. The fixture pages are
 filled from that template. [REQUIREMENTS.md](REQUIREMENTS.md) is what the standard must
@@ -67,7 +67,7 @@ say (DF-1 to DF-102), with the deliverables and the open questions. 2.1.0 adds l
 `PROJECT.md` and shown on one synthesized LOCATIONS page whose template is
 `template-locations/` (version 0.1.0), and the fields a production's bundles already
 use (DF-79 to DF-99). 2.2.0 adds accepting a
-stale asset (`accepted`, §7, DF-100). 3.0.0, on `development` and not yet released, is a
+stale asset (`accepted`, §7, DF-100). 3.0.0 is a
 major release: tiers fall into principal, under-five and background (SAG-AFTRA), only a
 principal gets a dossier, `data/tiers.json` renames `major` to `principal` (adding
 `costar`) and raises its `formatVersion` to 3, and under-five and background voices are
