@@ -462,8 +462,9 @@ class FilledPage:
         raise KeyError(name)
 
     def required_rows(self):
+        """None when the page shows no completeness: no role, or not a principal (§8.3, template rule 4)."""
         role = self.member.get("role")
-        return [row for row in TIERS["rows"] if row["levels"][role] == "required"] if role else None
+        return [row for row in TIERS["rows"] if row["levels"][role] == "required"] if role in TIERS["principal"] else None
 
     # Values.
 
@@ -762,7 +763,7 @@ def code_for(name):
 
 
 def fixture(group, name, bundles, members, codes=(), may_also=(), complete=None, missing=None, note="", cast_text=None, bundle_path=None, update_status=None, preview=None,
-            locations=None, locations_text=None, project_text=None, locations_at="LOCATIONS.md", files=None, locations_page=None):
+            locations=None, locations_text=None, project_text=None, locations_at="LOCATIONS.md", files=None, locations_page=None, minor_cast=None):
     """One project. With `locations`, it also has a PROJECT.md whose `locations` key names the index (§16.2),
     unless `project_text` says otherwise: False for no PROJECT.md, or the file's text."""
     project = OUT / group / name
@@ -793,6 +794,8 @@ def fixture(group, name, bundles, members, codes=(), may_also=(), complete=None,
         entry["preview"] = preview
     if locations_page is not None:
         entry["locationsPage"] = locations_page
+    if minor_cast is not None:
+        entry["minorCast"] = [minor_cast_completeness(m, files or {}) for m in minor_cast]
     if note:
         entry["note"] = note
     FIXTURES.append(entry)
@@ -904,6 +907,65 @@ def add_visuals(b):
     b.image("portrait", portrait, provenance={"seed": 7, "steps": 4, "width": 180, "height": 320, "round": "v1", "prompt": "A tall woman in a grey coat."})
     b.image("face", face_crop(portrait), derivedFrom=[b.input("portrait")],
             provenance={"provider": "personaje", "box": {"x": 50, "y": 60, "width": 80, "height": 100}})
+
+
+# --- 3.0.0 shapes ------------------------------------------------------------
+
+MINOR_CAST = "characters/minor-cast/voice"  # §8.3, DF-102: beside CAST.md.
+VOICE_ROWS = ("voicePrompt", "vox.1.7b", "vox.0.6b", "sample.neutral.1.7b", "sample.neutral.0.6b")
+
+
+def minor_cast_completeness(entry, files):
+    """§8.3: an under-five or background member's voice rows, against CAST.md and the minor-cast folder.
+
+    `files` is the fixture's files outside any bundle, by path relative to CAST.md. This hard-codes
+    the fixtures' expectations from what they hold; it is not a validator."""
+    name, role = entry["character"], entry["role"]
+    assert role not in TIERS["principal"]
+    voices = normal_form(entry)["voices"]
+    hosted = any(ids for provider, ids in voices.items() if provider != "voxalta")
+    held = []
+    vox_bytes = files.get(f"{MINOR_CAST}/{name}.vox")
+    if vox_bytes:
+        with zipfile.ZipFile(io.BytesIO(vox_bytes)) as archive:
+            held = [e["model"].lower() for e in json.loads(archive.read("manifest.json"))["embeddings"].values()]
+    prefix, models, any_neutral = f"{MINOR_CAST}/sample-{name}-neutral", [], False
+    for path in files:
+        if path.startswith(prefix) and path.endswith(".m4a"):
+            rest = path[len(prefix):-len(".m4a")]
+            if rest == "":
+                any_neutral = True
+            elif rest.startswith("-") and len(rest) > 1 and "/" not in rest:
+                any_neutral = True
+                models.append(rest[1:].lower())
+
+    def satisfied(row):
+        if row == "voicePrompt":
+            return bool(entry.get("voicePrompt"))
+        size = row.removeprefix("vox.").removeprefix("sample.neutral.")
+        if row.startswith("vox."):
+            return hosted or any(size in m for m in held)
+        return any(size in m for m in models) or (hosted and any_neutral)
+
+    rows = [row for row in TIERS["rows"] if row["levels"][role] == "required"]
+    assert all(row["id"] in VOICE_ROWS for row in rows)
+    missing = sorted(row["id"] for row in rows if not satisfied(row["id"]))
+    return {"character": name, "complete": not missing, "missingRequired": missing}
+
+
+def costar_bundle(name, language=None, before_page=None, sample_text="The light goes on at dusk."):
+    """A complete costar: the short description, the portrait and face, both voice sizes, the page."""
+    b = Bundle(name, "costar")
+    b.put("CHARACTER.md", short_description(name, "costar"), "description")
+    add_visuals(b)
+    voice = add_voice(b)
+    add_sample(b, "neutral", "1.7b", sample_text)
+    add_sample(b, "neutral", "0.6b", sample_text, suffix=True)
+    if before_page:
+        before_page(b)
+    m = member(b, voice=voice, prompt=VOICE_PROMPT, language=language)
+    b.page(m)
+    return b, m
 
 
 # --- 2.1.0 shapes ------------------------------------------------------------
@@ -1226,26 +1288,41 @@ def valid():
             note="Every kind but crowdRef, a candidate, a rejected asset, unknown keys, a hidden file, and a member with no dossier.")
 
     # The short description, with both voice sizes.
-    name = "THE LAMPLIGHTER"
-    b = Bundle(name, "costar")
-    b.put("CHARACTER.md", short_description(name, "costar"), "description")
-    add_visuals(b)
-    voice = add_voice(b)
-    add_sample(b, "neutral", "1.7b", "The light goes on at dusk.")
-    add_sample(b, "neutral", "0.6b", "The light goes on at dusk.", suffix=True)
-    m = member(b, voice=voice, prompt=VOICE_PROMPT)
-    b.page(m)
+    b, m = costar_bundle("THE LAMPLIGHTER")
     fixture("valid", "complete-costar", [b], [m], complete=True)
 
-    # A non-ASCII name in NFC, on the smallest voiced tier.
-    name = "INÉS"
+    # A non-ASCII name in NFC, on the smallest principal tier.
+    b, m = costar_bundle("INÉS", language="es-MX", sample_text="Por aquí.")
+    fixture("valid", "non-ascii-costar", [b], [m], complete=True, note="The castMember hash has a non-ASCII character and a '/': see §7's canonical JSON.")
+
+    # §8.3, DF-101, DF-102: under-five and background members, checked against CAST.md and the minor-cast folder.
+    b, m = costar_bundle("THE HARBOURMASTER", sample_text="Tie her off and come ashore.")
+    porter, radio, hand, passerby = "NIGHT PORTER", "RADIO VOICE", "DOCK HAND", "PASSERBY"
+    minor = [
+        {"character": porter, "role": "underfive", "voicePrompt": VOICE_PROMPT, "voices": {"voxalta": [f"{MINOR_CAST}/{porter}.vox"]}},
+        {"character": radio, "role": "underfive", "voicePrompt": VOICE_PROMPT, "voices": {"VocalSmith": HOSTED_VOICE}},
+        {"character": hand, "role": "underfive", "voicePrompt": VOICE_PROMPT, "voices": {}},
+        {"character": passerby, "role": "background", "voices": {}},
+    ]
+    files = {f"{MINOR_CAST}/{porter}.vox": vox(porter),
+             f"{MINOR_CAST}/sample-{porter}-neutral-1.7b.m4a": SILENCE,
+             f"{MINOR_CAST}/sample-{porter}-neutral-{MODELS[1]}.m4a": SILENCE,
+             f"{MINOR_CAST}/sample-{radio}-neutral.m4a": SILENCE}
+    fixture("valid", "minor-cast", [b], [m, *minor], complete=True, files=files, minor_cast=minor,
+            note="§8.3's worked example. minorCast gives each under-five and background member's completeness, which no bundle decides. "
+                 "DOCK HAND is incomplete, and that is no finding: W-INCOMPLETE is about a principal's bundle. The costar's bundle is complete.")
+
+    # A 2.x under-five bundle: still valid, but its own voice doesn't count toward completeness.
+    name = "LANTERN BOY"
     b = Bundle(name, "underfive")
     b.put("CHARACTER.md", short_description(name, "underfive"), "description")
     voice = add_voice(b, models=1)
-    add_sample(b, "neutral", "1.7b", "Por aquí.")
-    m = member(b, voice=voice, prompt=VOICE_PROMPT, language="es-MX")
+    add_sample(b, "neutral", "1.7b", "Over here.")
+    m = member(b, voice=voice, prompt=VOICE_PROMPT)
     b.page(m)
-    fixture("valid", "non-ascii-underfive", [b], [m], complete=True, note="The castMember hash has a non-ASCII character and a '/': see §7's canonical JSON.")
+    fixture("valid", "underfive-bundle", [b], [m], complete=False, missing=["sample.neutral.1.7b", "vox.1.7b"], minor_cast=[m],
+            note="An under-five's 2.x bundle, with its own vox and neutral sample and no minor-cast folder. The bundle is valid, and no W-INCOMPLETE is reported, "
+                 "but the voice rows are checked against the minor-cast folder (§8.3), so the member isn't complete. Its page shows no completeness.")
 
     # The smallest valid bundle: no files at all.
     b = Bundle("BYSTANDER #2", "background")
@@ -1966,9 +2043,12 @@ def warnings():
     b = Bundle(name, "costar")
     b.put("CHARACTER.md", short_description(name, "costar").replace(b"## Voice & Speech", b"## Notes"), "description")
     warn("W-INCOMPLETE-no-voice-section", b, codes=["W-INCOMPLETE"], complete=False, missing=["description.short", "dossier", "face", "portrait", "sample.neutral.0.6b", "sample.neutral.1.7b", "voicePrompt", "vox.0.6b", "vox.1.7b"])
-    b = base(); b.put(f"lora/{PELL}-v1.safetensors", struct.pack("<Q", 2) + b"{}", "lora", provenance={"provider": "manual"},
-                      lora={"triggerWord": "pell", "baseModel": "fixture", "version": 1, "rank": 8, "steps": 1, "defaultScale": 0.8, "trainedAt": MADE, "compatibleEngines": ["fixture"]})
-    warn("W-INCOMPLETE-lora-no-training", b, codes=["W-INCOMPLETE"], complete=False, missing=["training.withLora"])
+    def lora(b):
+        b.put(f"lora/{b.name}-v1.safetensors", struct.pack("<Q", 2) + b"{}", "lora", provenance={"provider": "manual"},
+              lora={"triggerWord": "pell", "baseModel": "fixture", "version": 1, "rank": 8, "steps": 1, "defaultScale": 0.8, "trainedAt": MADE, "compatibleEngines": ["fixture"]})
+    b, m = costar_bundle(PELL, before_page=lora)
+    warn("W-INCOMPLETE-lora-no-training", b, members=[m], codes=["W-INCOMPLETE"], complete=False, missing=["training.withLora"],
+         note="A costar with every other required row, a LoRA and no training set. Since 3.0.0 only a principal's bundle can be W-INCOMPLETE.")
     b = Bundle(name, "lead")
     b.put("CHARACTER.md", full_description(name, "lead"), "description")
     voice = add_voice(b)
@@ -2089,7 +2169,7 @@ def main():
     valid()
     errors()
     warnings()
-    (OUT / "conformance.json").write_text(json.dumps({"formatVersion": 2, "templateVersion": TEMPLATE_VERSION, "templateSha256": TEMPLATE_SHA,
+    (OUT / "conformance.json").write_text(json.dumps({"formatVersion": 3, "templateVersion": TEMPLATE_VERSION, "templateSha256": TEMPLATE_SHA,
                                                          "locationsTemplateVersion": LOCATIONS_TEMPLATE_VERSION, "locationsTemplateSha256": LOCATIONS_TEMPLATE_SHA,
                                                          "fixtures": FIXTURES}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     names = [{"input": i, "canonical": c} if c else {"input": i, "error": "E-NAME"} for i, c in NAMES]

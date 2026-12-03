@@ -84,7 +84,7 @@
     },
     {
       "path": "THE PORTER-dossier.html",
-      "sha256": "c4b30dfb53225cf67c6aec668704d4fc7db9c1a33c7e3f5889b4d42fb2d103ec",
+      "sha256": "374aba45f257e598da7a41684aaa85ed69f141579fad59038071871e6b47a0e4",
       "sizeBytes": 10000000
     },
     {
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "05ab15f70df03bea0f6cec609767f5c36b71dd7846367d0d950aecea70a53dad",
+  "manifestChecksum": "c7ad3560183eb3c1d5f5ae544b963ffce5ba7a9b884af816c089ec8dc100af0d",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

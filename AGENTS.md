@@ -1,7 +1,7 @@
 ---
 type: doc
 title: dossier-format — Agent Instructions
-updated: 2026-11-23
+updated: 2026-12-03
 ---
 
 # AGENTS.md
@@ -63,11 +63,16 @@ Version 2.2.0, released 2026-11-23. Written: the specification (`docs/DOSSIER-FO
 data files (`data/`), the conformance fixtures (`examples/`) and the page template
 (`template/`, version 0.1.1), whose rules §11 makes normative. The fixture pages are
 filled from that template. [REQUIREMENTS.md](REQUIREMENTS.md) is what the standard must
-say (DF-1 to DF-100), with the deliverables and the open questions. 2.1.0 adds location bundles (§16), declared in
+say (DF-1 to DF-102), with the deliverables and the open questions. 2.1.0 adds location bundles (§16), declared in
 `PROJECT.md` and shown on one synthesized LOCATIONS page whose template is
 `template-locations/` (version 0.1.0), and the fields a production's bundles already
 use (DF-79 to DF-99). 2.2.0 adds accepting a
-stale asset (`accepted`, §7, DF-100).
+stale asset (`accepted`, §7, DF-100). 3.0.0, on `development` and not yet released, is a
+major release: tiers fall into principal, under-five and background (SAG-AFTRA), only a
+principal gets a dossier, `data/tiers.json` renames `major` to `principal` (adding
+`costar`) and raises its `formatVersion` to 3, and under-five and background voices are
+checked against the minor-cast folder, `characters/minor-cast/voice/` (§8.3, DF-101,
+DF-102). `manifestVersion` stays 2.
 
 ## Rules for working here
 
@@ -88,8 +93,10 @@ stale asset (`accepted`, §7, DF-100).
    withdrawn.
 6. **Use MUST, SHOULD and MAY** as in RFC 2119, in the specification.
 7. **Breaking changes are format versions.** A change that makes an existing
-   valid bundle invalid raises `manifestVersion`. The template has its own
-   version. Both are recorded in `CHANGELOG.md`.
+   valid bundle invalid raises `manifestVersion`. A change that makes a reader of a
+   data file misread it, such as a renamed key, raises that file's `formatVersion`
+   (§15). Either is a major release. The template has its own
+   version. All are recorded in `CHANGELOG.md`.
 8. **Every Markdown file starts with YAML front matter** that has a `type:`
    line.
 9. **A change to the standard updates its fixtures and schemas in the same pull
@@ -108,7 +115,8 @@ stale asset (`accepted`, §7, DF-100).
     text, a wrong fixture. No valid bundle becomes invalid.
   - **Minor** (`v2.1.0`): something new and optional. No valid bundle becomes
     invalid.
-  - **Major**: a breaking change, which raises `manifestVersion` (rule 7).
+  - **Major** (`v3.0.0`): a breaking change, which raises `manifestVersion` or a data
+    file's `formatVersion` (rule 7).
 - Release candidates were tagged `v2.0.0-rc.<n>` before 2.0.0. Implementations
   pin a release tag, not an RC.
 

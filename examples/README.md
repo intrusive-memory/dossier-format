@@ -1,6 +1,6 @@
 ---
 type: doc
-updated: 2026-11-12
+updated: 2026-12-03
 ---
 
 # Conformance fixtures
@@ -12,7 +12,9 @@ Each fixture is a small project: a `CAST.md` and a `characters/` directory, and 
 location (§16) a `PROJECT.md` whose `locations` key names the index, usually `LOCATIONS.md`
 with a `locations/` directory beside it. Validate it from its `CAST.md` and from its
 `PROJECT.md` when it has one (§16.2). A fixture's `PROJECT.md` has the four keys SwiftProyecto
-requires and the two the format reads; the rest of that file is SwiftProyecto's.
+requires and the two the format reads; the rest of that file is SwiftProyecto's. A project
+with under-five or background voices has a minor-cast folder,
+`characters/minor-cast/voice/` (§8.3).
 
 | Path | Contents |
 |------|----------|
@@ -31,7 +33,8 @@ requires and the two the format reads; the rest of that file is SwiftProyecto's.
 | `verdict` | `valid`, `warnings` or `invalid`. |
 | `codes` | Codes a validator MUST report. |
 | `mayAlso` | Codes a validator MAY also report. Any other code is a failure. |
-| `complete`, `missingRequired` | The completeness result against the tier (§8.3). Absent where it isn't asserted. |
+| `complete`, `missingRequired` | The completeness result against the tier (§8.3). Absent where it isn't asserted. For a bundle whose member is under-five or background, it is the member's, checked against the minor-cast folder. |
+| `minorCast` | Since 3.0.0. Under-five and background members' completeness (§8.3), each `{character, complete, missingRequired}`, checked against `CAST.md` and the minor-cast folder. It is a report, not a finding: an incomplete one adds no code. Absent where it isn't asserted. |
 | `updateStatus` | The update status of `bundle` (§5.7): `at` is the time to use as `now`, and `updating` is the answer. Absent where it isn't asserted. |
 | `preview` | The preview of `bundle` (§11.1): `key` is its key, against the template in `templateSha256`, and `hit` says whether `.preview/<key>.html` is already stored. Absent where it isn't asserted. |
 | `locationsPage` | The project's LOCATIONS page (§16.6): `key` is its key, against the template in `locationsTemplateSha256`, and `hit` says whether `.locations-page/<key>.html` is already stored beside the index. Absent where it isn't asserted. |

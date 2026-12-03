@@ -84,8 +84,8 @@
     },
     {
       "path": "THE ARCHIVIST-dossier.html",
-      "sha256": "fc789d3e322d0e15cbc1f1e10549b00e0abb7669f6750bfcb46cf8ba885fb74b",
-      "sizeBytes": 333268
+      "sha256": "82707b259403bad5010341df213bc7da6b44de693190725f810bafa355a35ae2",
+      "sizeBytes": 333299
     },
     {
       "path": "images/face-35c29e17.png",
@@ -102,7 +102,7 @@
     "name": "dossier-format fixtures",
     "version": "1"
   },
-  "manifestChecksum": "d2459261c10e3dc46d6c120833d6c16fe6b8ad278329e32397b81611c5f6dc13",
+  "manifestChecksum": "e6e49d1d616407376ae695eea892b2dbb3c3ba1cc9ba045bc99a108533be6100",
   "manifestVersion": 2,
   "role": "background",
   "updatedAt": "2026-10-31T12:00:00Z"

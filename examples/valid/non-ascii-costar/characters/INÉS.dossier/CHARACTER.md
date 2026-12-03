@@ -1,7 +1,7 @@
 ---
 type: character
 character: INÉS
-role: underfive
+role: costar
 artStyle: flat placeholder shapes
 ---
 

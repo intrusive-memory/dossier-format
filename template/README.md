@@ -1,7 +1,7 @@
 ---
 type: doc
 title: The dossier page template
-updated: 2026-11-01
+updated: 2026-12-03
 ---
 
 # The dossier page template
@@ -184,7 +184,10 @@ could otherwise read it two ways.
    satisfied, since this page is that asset and the embedded manifest leaves it out (§11).
    In `page.missing` it is never listed. `page.completeness` is `n/N`: `N` is the rows of
    `data/tiers.json` required for the member's role, and `n` how many of them are
-   satisfied. A member with no role shows the empty text, and `page.missing` is empty.
+   satisfied. A member with no role, or whose role isn't one of `data/tiers.json`'s
+   `principal` tiers (an under-five or background member's completeness is checked against
+   the minor-cast folder, not the bundle: §8.3), shows the empty text, and `page.missing`
+   is empty.
 5. **The banner is computed without the page.** `page.integrity` lists the findings of
    §14 over the bundle without the page, as the embedded manifest describes it, so the
    page being replaced is never among them. It has one item per error, and per `W-STALE`

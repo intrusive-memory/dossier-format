@@ -1,5 +1,5 @@
 {
-  "formatVersion": 2,
+  "formatVersion": 3,
   "templateVersion": "0.1.1",
   "templateSha256": "8819dcefe82728a9a407707195af5277527a65e842db63a831587d062ffad76c",
   "locationsTemplateVersion": "0.1.0",
@@ -25,7 +25,7 @@
       "missingRequired": []
     },
     {
-      "path": "valid/non-ascii-underfive",
+      "path": "valid/non-ascii-costar",
       "bundle": "characters/INÉS.dossier",
       "verdict": "valid",
       "codes": [],
@@ -33,6 +33,64 @@
       "complete": true,
       "missingRequired": [],
       "note": "The castMember hash has a non-ASCII character and a '/': see §7's canonical JSON."
+    },
+    {
+      "path": "valid/minor-cast",
+      "bundle": "characters/THE HARBOURMASTER.dossier",
+      "verdict": "valid",
+      "codes": [],
+      "mayAlso": [],
+      "complete": true,
+      "missingRequired": [],
+      "minorCast": [
+        {
+          "character": "NIGHT PORTER",
+          "complete": true,
+          "missingRequired": []
+        },
+        {
+          "character": "RADIO VOICE",
+          "complete": true,
+          "missingRequired": []
+        },
+        {
+          "character": "DOCK HAND",
+          "complete": false,
+          "missingRequired": [
+            "sample.neutral.1.7b",
+            "vox.1.7b"
+          ]
+        },
+        {
+          "character": "PASSERBY",
+          "complete": true,
+          "missingRequired": []
+        }
+      ],
+      "note": "§8.3's worked example. minorCast gives each under-five and background member's completeness, which no bundle decides. DOCK HAND is incomplete, and that is no finding: W-INCOMPLETE is about a principal's bundle. The costar's bundle is complete."
+    },
+    {
+      "path": "valid/underfive-bundle",
+      "bundle": "characters/LANTERN BOY.dossier",
+      "verdict": "valid",
+      "codes": [],
+      "mayAlso": [],
+      "complete": false,
+      "missingRequired": [
+        "sample.neutral.1.7b",
+        "vox.1.7b"
+      ],
+      "minorCast": [
+        {
+          "character": "LANTERN BOY",
+          "complete": false,
+          "missingRequired": [
+            "sample.neutral.1.7b",
+            "vox.1.7b"
+          ]
+        }
+      ],
+      "note": "An under-five's 2.x bundle, with its own vox and neutral sample and no minor-cast folder. The bundle is valid, and no W-INCOMPLETE is reported, but the voice rows are checked against the minor-cast folder (§8.3), so the member isn't complete. Its page shows no completeness."
     },
     {
       "path": "valid/empty-background",
@@ -81,7 +139,7 @@
       "complete": true,
       "missingRequired": [],
       "preview": {
-        "key": "b80f93f3d11e71c07f87d7bf8d80da2bd3a16aec33f3253cde51597400d34f81",
+        "key": "304581eb0015356bf56897ca7bd44a890fd4eb7e2c42e6b505f00662442505de",
         "hit": true
       },
       "note": "The store holds the preview for this key, an older one and a temporary file left by a write. A viewer shows the first and writes nothing; a validator reports none of them."
@@ -95,7 +153,7 @@
       "complete": true,
       "missingRequired": [],
       "preview": {
-        "key": "08ad529b98183c9e242ac85371a45446ac6140d6688223f2ca33f29fbe9fc7b3",
+        "key": "c7318bc7f3d9c221b81f0418711682d6562d6247f5121d40643918e931cab51c",
         "hit": false
       },
       "note": "The store holds only a preview for another key. A viewer builds this key's preview; after it is stored, .gitignore and that preview are all the store holds."
@@ -1583,7 +1641,8 @@
       "complete": false,
       "missingRequired": [
         "training.withLora"
-      ]
+      ],
+      "note": "A costar with every other required row, a LoRA and no training set. Since 3.0.0 only a principal's bundle can be W-INCOMPLETE."
     },
     {
       "path": "warnings/W-INCOMPLETE-two-range-samples",
